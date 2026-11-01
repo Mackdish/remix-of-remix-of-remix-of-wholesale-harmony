@@ -13,6 +13,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Badge } from "@/components/ui/badge";
 import { Plus, Pencil } from "lucide-react";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/errors";
 import { formatMoney } from "@/lib/format";
 import { DeleteButton } from "@/components/delete-button";
 
@@ -38,7 +39,7 @@ function CustomersPage() {
       if (error) throw error;
     },
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["customers"] }); setEditing(null); toast.success("Saved"); },
-    onError: (e) => toast.error((e as Error).message),
+    onError: (e) => toast.error(errorMessage(e)),
   });
 
   return (

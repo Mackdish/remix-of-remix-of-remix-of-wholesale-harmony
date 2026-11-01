@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/errors";
 import { formatMoney, formatQty, formatDateTime } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/stock")({
@@ -49,7 +50,7 @@ function StockPage() {
       qc.invalidateQueries({ queryKey: ["products"] });
       setOpen(false); setProductId(""); setQty(0); setNotes("");
     },
-    onError: (e) => toast.error((e as Error).message),
+    onError: (e) => toast.error(errorMessage(e)),
   });
 
   return (

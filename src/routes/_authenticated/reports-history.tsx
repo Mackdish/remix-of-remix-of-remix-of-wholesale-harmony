@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FileText, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/errors";
 import { formatMoney, formatDate, formatDateTime } from "@/lib/format";
 import { buildReportPdf, savePdf } from "@/lib/pdf";
 
@@ -51,7 +52,7 @@ function ReportsHistoryPage() {
   const gen = useMutation({
     mutationFn: () => genFn({ data: { date } }),
     onSuccess: () => { toast.success("Report generated"); qc.invalidateQueries({ queryKey: ["report-snapshots"] }); },
-    onError: (e) => toast.error((e as Error).message),
+    onError: (e) => toast.error(errorMessage(e)),
   });
 
   function download(reportDate: string, d: Snapshot) {

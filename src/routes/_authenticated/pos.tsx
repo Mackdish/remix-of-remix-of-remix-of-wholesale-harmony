@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Search, Trash2, Plus, Minus, ShoppingCart } from "lucide-react";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/errors";
 import { formatMoney, formatQty } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/pos")({
@@ -93,7 +94,7 @@ function POSPage() {
       toast.success("Sale completed");
       navigate({ to: "/receipt/$id", params: { id } });
     },
-    onError: (e) => toast.error((e as Error).message),
+    onError: (e) => toast.error(errorMessage(e)),
   });
 
   return (

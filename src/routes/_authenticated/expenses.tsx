@@ -13,6 +13,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Plus } from "lucide-react";
 import { DeleteButton } from "@/components/delete-button";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/errors";
 import { formatMoney, formatDate } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/expenses")({
@@ -37,7 +38,7 @@ function ExpensesPage() {
       if (error) throw error;
     },
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["expenses"] }); setOpen(false); toast.success("Saved"); },
-    onError: (e) => toast.error((e as Error).message),
+    onError: (e) => toast.error(errorMessage(e)),
   });
 
 

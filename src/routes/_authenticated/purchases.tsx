@@ -14,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/errors";
 import { formatMoney, formatDate } from "@/lib/format";
 import { DeleteButton } from "@/components/delete-button";
 
@@ -73,7 +74,7 @@ function PurchasesPage() {
       qc.invalidateQueries({ queryKey: ["products"] });
       setOpen(false); setLines([]); setSupplierId(""); setInvoiceNo(""); setAmountPaid(0); setTax(0); setTransport(0); setDiscount(0); setNotes("");
     },
-    onError: (e) => toast.error((e as Error).message),
+    onError: (e) => toast.error(errorMessage(e)),
   });
 
   const subtotal = lines.reduce((s, l) => s + l.quantity * l.unit_cost, 0);

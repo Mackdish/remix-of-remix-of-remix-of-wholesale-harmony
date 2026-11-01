@@ -17,8 +17,8 @@ export function isPermissionError(e: unknown): boolean {
   const err = e as { code?: string; message?: string } | null;
   if (!err) return false;
   if (err.code === "42501") return true;
-  const msg = (err.message ?? "").toLowerCase();
-  return msg.includes("row-level security") || msg.includes("permission denied") || msg.includes("not allowed");
+  const msg = (err.message ?? "").toLowerCase().trim();
+  return msg.includes("row-level security") || msg.includes("permission denied") || msg === "forbidden";
 }
 
 export const PERMISSION_MESSAGE =
