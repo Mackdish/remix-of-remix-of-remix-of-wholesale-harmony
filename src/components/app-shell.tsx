@@ -6,6 +6,10 @@ import { useSession } from "@/hooks/use-session";
 import { signOut } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { InstallAppButton } from "@/components/install-app-button";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { getMyRoles } from "@/lib/api.functions";
+import { roleLabel } from "@/lib/errors";
 
 const nav = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -52,11 +56,20 @@ function NavigationLinks({ path, onNavigate }: { path: string; onNavigate?: () =
   );
 }
 
-function SidebarFooter({ email }: { email?: string }) {
+function SidebarFooter({ email }: { email?: string | null }) {
+  const rolesFn = useServerFn(getMyRoles);
+  const { data: roles } = useQuery({ queryKey: ["my-roles"], queryFn: () => rolesFn(), enabled: !!email });
   return (
     <div className="shrink-0 border-t border-sidebar-border p-3">
       <InstallAppButton className="mb-2 w-full justify-start bg-transparent text-sidebar-foreground/80 border-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-accent-foreground" />
-      <div className="mb-2 px-2 text-xs text-sidebar-foreground/70 truncate">{email}</div>
+      <div className="mb-2 px-2 text-xs">
+        <div className="truncate text-sidebar-foreground/70">{email}</div>
+        {roles && (
+          <div className="mt-0.5 font-medium text-sidebar-foreground" data-testid="current-role">
+            Role: {roleLabel(roles as string[])}
+          </div>
+        )}
+      </div>
       <Button
         variant="ghost"
         size="sm"
