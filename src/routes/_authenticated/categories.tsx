@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Badge } from "@/components/ui/badge";
 import { Plus, Pencil } from "lucide-react";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/errors";
 import { DeleteButton } from "@/components/delete-button";
 
 export const Route = createFileRoute("/_authenticated/categories")({
@@ -46,7 +47,7 @@ function CategoriesPage() {
       setEditing(null);
       toast.success("Saved");
     },
-    onError: (e) => toast.error((e as Error).message),
+    onError: (e) => toast.error(errorMessage(e)),
   });
 
   return (

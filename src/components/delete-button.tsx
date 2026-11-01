@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/errors";
 import { supabase } from "@/integrations/supabase/client";
 import { getMyRoles } from "@/lib/api.functions";
 import { Button } from "@/components/ui/button";
@@ -38,7 +39,7 @@ export function DeleteButton({
       qc.invalidateQueries({ queryKey: ["products"] });
       toast.success("Deleted");
     },
-    onError: (e) => toast.error((e as Error).message),
+    onError: (e) => toast.error(errorMessage(e)),
   });
   if (!canDelete) return null;
   return (

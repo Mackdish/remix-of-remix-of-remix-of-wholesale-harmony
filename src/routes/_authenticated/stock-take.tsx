@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Plus, ArrowLeft, Check } from "lucide-react";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/errors";
 import { formatMoney, formatDateTime } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/stock-take")({
@@ -34,7 +35,7 @@ function StockTakePage() {
       qc.invalidateQueries({ queryKey: ["stock-take-sessions"] });
       setOpenSession(r.id);
     },
-    onError: (e) => toast.error((e as Error).message),
+    onError: (e) => toast.error(errorMessage(e)),
   });
 
   if (openSession) return <StockTakeDetail id={openSession} onBack={() => setOpenSession(null)} />;
@@ -90,7 +91,7 @@ function StockTakeDetail({ id, onBack }: { id: string; onBack: () => void }) {
   async function saveCount(itemId: string, value: string) {
     const n = value === "" ? null : Number(value);
     const { error } = await supabase.from("stock_take_items").update({ counted_qty: n }).eq("id", itemId);
-    if (error) toast.error(error.message);
+    if (error) toast.error(errorMessage(error));
     else qc.invalidateQueries({ queryKey: ["stock-take-items", id] });
   }
 
@@ -104,7 +105,7 @@ function StockTakeDetail({ id, onBack }: { id: string; onBack: () => void }) {
       qc.invalidateQueries({ queryKey: ["stock-take-items", id] });
       qc.invalidateQueries({ queryKey: ["products"] });
     },
-    onError: (e) => toast.error((e as Error).message),
+    onError: (e) => toast.error(errorMessage(e)),
   });
 
   const filtered = items.filter((i) => !filter || (i.product_name as string).toLowerCase().includes(filter.toLowerCase()));

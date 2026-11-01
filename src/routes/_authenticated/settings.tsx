@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/errors";
 import { useCanDelete } from "@/components/delete-button";
 
 export const Route = createFileRoute("/_authenticated/settings")({
@@ -54,7 +55,7 @@ function SettingsPage() {
       if (error) throw error;
     },
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["settings-page"] }); qc.invalidateQueries({ queryKey: ["settings"] }); toast.success("Saved"); },
-    onError: (e) => toast.error((e as Error).message),
+    onError: (e) => toast.error(errorMessage(e)),
   });
 
   if (!form) return <div>Loading…</div>;
@@ -90,7 +91,7 @@ function ResetCard() {
       if (error) throw error;
     },
     onSuccess: () => { qc.invalidateQueries(); setConfirm(""); toast.success("All business data deleted"); },
-    onError: (e) => toast.error((e as Error).message),
+    onError: (e) => toast.error(errorMessage(e)),
   });
   return (
     <Card className="p-6 max-w-2xl mt-6 border-destructive/50">

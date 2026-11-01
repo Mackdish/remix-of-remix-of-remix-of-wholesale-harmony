@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Plus, Pencil, Search } from "lucide-react";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/errors";
 import { formatMoney, formatQty } from "@/lib/format";
 import { DeleteButton } from "@/components/delete-button";
 
@@ -120,7 +121,7 @@ function ProductsPage() {
       setEditing(null);
       toast.success("Saved");
     },
-    onError: (e) => toast.error((e as Error).message),
+    onError: (e) => toast.error(errorMessage(e)),
   });
 
   return (

@@ -15,6 +15,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Checkbox } from "@/components/ui/checkbox";
 import { Plus, Trash2, Printer } from "lucide-react";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/errors";
 import { formatMoney, formatDateTime } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/returns")({
@@ -89,7 +90,7 @@ function ReturnsPage() {
       setOpen(false); setLines([]); setSaleId(""); setCustomerId(""); setRefundAmount(0); setNotes(""); setReason("");
       navigate({ to: "/return-receipt/$id", params: { id: res.id } });
     },
-    onError: (e) => toast.error((e as Error).message),
+    onError: (e) => toast.error(errorMessage(e)),
   });
 
   return (
