@@ -17,6 +17,14 @@ import { errorMessage } from "@/lib/errors";
 import { formatMoney, formatDate } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/expenses")({
+  head: () => ({ meta: [
+    { title: "Expenses — Wholesale ERP" },
+    { name: "description", content: "Record and review business expenses by date and payment method." },
+    { property: "og:title", content: "Expenses — Wholesale ERP" },
+    { property: "og:description", content: "Manage operating expenses for the wholesale business." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: ExpensesPage,
 });
 

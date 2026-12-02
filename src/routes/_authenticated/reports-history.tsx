@@ -15,7 +15,14 @@ import { formatMoney, formatDate, formatDateTime } from "@/lib/format";
 import { buildReportPdf, savePdf } from "@/lib/pdf";
 
 export const Route = createFileRoute("/_authenticated/reports-history")({
-  head: () => ({ meta: [{ title: "Report History — Wholesale ERP" }] }),
+  head: () => ({ meta: [
+    { title: "Report History — Wholesale ERP" },
+    { name: "description", content: "Browse saved daily report snapshots and download their PDF files." },
+    { property: "og:title", content: "Report History — Wholesale ERP" },
+    { property: "og:description", content: "Review and download generated daily business reports." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: ReportsHistoryPage,
 });
 

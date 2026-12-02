@@ -13,6 +13,14 @@ import { errorMessage } from "@/lib/errors";
 import { useCanDelete } from "@/components/delete-button";
 
 export const Route = createFileRoute("/_authenticated/settings")({
+  head: () => ({ meta: [
+    { title: "Business Settings — Wholesale ERP" },
+    { name: "description", content: "Manage business identity, currency, tax, and receipt details." },
+    { property: "og:title", content: "Business Settings — Wholesale ERP" },
+    { property: "og:description", content: "Configure business information and receipt preferences." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: SettingsPage,
 });
 
@@ -29,10 +37,14 @@ type SettingsForm = {
 
 function SettingsPage() {
   const qc = useQueryClient();
-  const canDelete = useCanDelete();
-  const { data } = useQuery({
+  const canEditSettings = useCanDelete();
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["settings-page"],
-    queryFn: async () => (await supabase.from("settings").select("*").eq("id", 1).single()).data,
+    queryFn: async () => {
+      const { data: settings, error: settingsError } = await supabase.from("settings").select("*").eq("id", 1).single();
+      if (settingsError) throw settingsError;
+      return settings;
+    },
   });
   const [form, setForm] = useState<SettingsForm | null>(null);
   useEffect(() => {
@@ -51,32 +63,45 @@ function SettingsPage() {
   const save = useMutation({
     mutationFn: async () => {
       if (!form) return;
-      const { error } = await supabase.from("settings").update(form).eq("id", 1);
+      const { data: updated, error } = await supabase.from("settings").update(form).eq("id", 1).select("id").maybeSingle();
       if (error) throw error;
+      if (!updated) throw new Error("No settings were updated. Only an Admin or Manager can change business settings.");
     },
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["settings-page"] }); qc.invalidateQueries({ queryKey: ["settings"] }); toast.success("Saved"); },
     onError: (e) => toast.error(errorMessage(e)),
   });
 
-  if (!form) return <div>Loading…</div>;
+  if (isLoading) return <div className="p-6 text-sm text-muted-foreground">Loading settings…</div>;
+  if (error) return (
+    <div className="max-w-2xl space-y-3 p-6">
+      <p className="text-sm text-destructive">Could not load settings: {errorMessage(error)}</p>
+      <Button type="button" variant="outline" onClick={() => refetch()}>Try again</Button>
+    </div>
+  );
+  if (!data) return <div className="p-6 text-sm text-muted-foreground">Business settings could not be found. Ask an Admin to check the setup.</div>;
+  if (!form) return <div className="p-6 text-sm text-muted-foreground">Preparing settings…</div>;
 
   return (
     <>
       <PageHeader title="Settings" description="Business identity, tax, and receipt configuration." />
       <Card className="p-6 max-w-2xl">
         <form className="grid grid-cols-2 gap-4" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
-          <div className="col-span-2 space-y-1.5"><Label>Business name</Label><Input required value={form.business_name} onChange={(e) => setForm({ ...form, business_name: e.target.value })} /></div>
-          <div className="col-span-2 space-y-1.5"><Label>Address</Label><Textarea value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} /></div>
-          <div className="space-y-1.5"><Label>Phone</Label><Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
-          <div className="space-y-1.5"><Label>Email</Label><Input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
-          <div className="space-y-1.5"><Label>Tax number</Label><Input value={form.tax_number} onChange={(e) => setForm({ ...form, tax_number: e.target.value })} /></div>
-          <div className="space-y-1.5"><Label>Currency</Label><Input value={form.currency} onChange={(e) => setForm({ ...form, currency: e.target.value })} /></div>
-          <div className="space-y-1.5"><Label>Default tax rate %</Label><Input type="number" step="0.01" value={form.tax_rate} onChange={(e) => setForm({ ...form, tax_rate: Number(e.target.value) })} /></div>
-          <div className="col-span-2 space-y-1.5"><Label>Receipt footer</Label><Textarea value={form.receipt_footer} onChange={(e) => setForm({ ...form, receipt_footer: e.target.value })} /></div>
-          <div className="col-span-2 flex justify-end"><Button type="submit" disabled={save.isPending}>Save changes</Button></div>
+          <div className="col-span-2 space-y-1.5"><Label>Business name</Label><Input required readOnly={!canEditSettings} value={form.business_name} onChange={(e) => setForm({ ...form, business_name: e.target.value })} /></div>
+          <div className="col-span-2 space-y-1.5"><Label>Address</Label><Textarea readOnly={!canEditSettings} value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} /></div>
+          <div className="space-y-1.5"><Label>Phone</Label><Input readOnly={!canEditSettings} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
+          <div className="space-y-1.5"><Label>Email</Label><Input type="email" readOnly={!canEditSettings} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
+          <div className="space-y-1.5"><Label>Tax number</Label><Input readOnly={!canEditSettings} value={form.tax_number} onChange={(e) => setForm({ ...form, tax_number: e.target.value })} /></div>
+          <div className="space-y-1.5"><Label>Currency</Label><Input readOnly={!canEditSettings} value={form.currency} onChange={(e) => setForm({ ...form, currency: e.target.value })} /></div>
+          <div className="space-y-1.5"><Label>Default tax rate %</Label><Input readOnly={!canEditSettings} type="number" step="0.01" value={form.tax_rate} onChange={(e) => setForm({ ...form, tax_rate: Number(e.target.value) })} /></div>
+          <div className="col-span-2 space-y-1.5"><Label>Receipt footer</Label><Textarea readOnly={!canEditSettings} value={form.receipt_footer} onChange={(e) => setForm({ ...form, receipt_footer: e.target.value })} /></div>
+          {canEditSettings ? (
+            <div className="col-span-2 flex justify-end"><Button type="submit" disabled={save.isPending}>{save.isPending ? "Saving…" : "Save changes"}</Button></div>
+          ) : (
+            <p className="col-span-2 text-sm text-muted-foreground">Only an Admin or Manager can change business settings.</p>
+          )}
         </form>
       </Card>
-      {canDelete && <ResetCard />}
+      {canEditSettings && <ResetCard />}
     </>
   );
 }

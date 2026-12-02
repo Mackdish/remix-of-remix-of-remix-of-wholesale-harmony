@@ -16,6 +16,14 @@ import { errorMessage } from "@/lib/errors";
 import { formatMoney, formatQty } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/pos")({
+  head: () => ({ meta: [
+    { title: "Point of Sale — Wholesale ERP" },
+    { name: "description", content: "Create customer sales, apply discounts, record payments, and issue receipts." },
+    { property: "og:title", content: "Point of Sale — Wholesale ERP" },
+    { property: "og:description", content: "Process wholesale and retail sales at the point of sale." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: POSPage,
 });
 

@@ -15,6 +15,14 @@ import { errorMessage } from "@/lib/errors";
 import { formatMoney, formatDateTime } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/stock-take")({
+  head: () => ({ meta: [
+    { title: "Stock-Taking Sessions — Wholesale ERP" },
+    { name: "description", content: "Start inventory counts, review stock differences, and approve adjustments." },
+    { property: "og:title", content: "Stock-Taking Sessions — Wholesale ERP" },
+    { property: "og:description", content: "Manage inventory counts and approved stock adjustments." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: StockTakePage,
 });
 

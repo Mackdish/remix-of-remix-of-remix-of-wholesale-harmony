@@ -20,6 +20,14 @@ import { errorMessage } from "@/lib/errors";
 import { formatMoney, formatQty, formatDateTime } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/stock")({
+  head: () => ({ meta: [
+    { title: "Stock Movements — Wholesale ERP" },
+    { name: "description", content: "Review inventory movements and record stock adjustments, damage, expiry, and returns." },
+    { property: "og:title", content: "Stock Movements — Wholesale ERP" },
+    { property: "og:description", content: "Track wholesale inventory levels and stock movement history." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: StockPage,
 });
 

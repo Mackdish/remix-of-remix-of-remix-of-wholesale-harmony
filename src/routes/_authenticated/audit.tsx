@@ -7,6 +7,14 @@ import { Badge } from "@/components/ui/badge";
 import { formatDateTime } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/audit")({
+  head: () => ({ meta: [
+    { title: "Audit Log — Wholesale ERP" },
+    { name: "description", content: "Review recorded sales, stock, product, and account activity." },
+    { property: "og:title", content: "Audit Log — Wholesale ERP" },
+    { property: "og:description", content: "Review the business system's recorded activity." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: AuditPage,
 });
 

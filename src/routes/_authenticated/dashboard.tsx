@@ -10,6 +10,14 @@ import { TrendingUp, DollarSign, Package, AlertTriangle, Users, Truck, ShoppingC
 import { LineChart, Line, XAxis, YAxis, ResponsiveContainer, Tooltip, BarChart, Bar, CartesianGrid } from "recharts";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
+  head: () => ({ meta: [
+    { title: "Business Dashboard — Wholesale ERP" },
+    { name: "description", content: "Track sales, profit, stock value, alerts, and recent wholesale business activity." },
+    { property: "og:title", content: "Business Dashboard — Wholesale ERP" },
+    { property: "og:description", content: "A daily view of wholesale sales, inventory, and performance." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: Dashboard,
 });
 

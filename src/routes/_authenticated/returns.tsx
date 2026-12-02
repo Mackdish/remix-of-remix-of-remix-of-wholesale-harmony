@@ -19,6 +19,14 @@ import { errorMessage } from "@/lib/errors";
 import { formatMoney, formatDateTime } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/returns")({
+  head: () => ({ meta: [
+    { title: "Customer Returns — Wholesale ERP" },
+    { name: "description", content: "Record customer returns, refunds, restocking, reasons, and notes." },
+    { property: "og:title", content: "Customer Returns — Wholesale ERP" },
+    { property: "og:description", content: "Review and process customer returns and credit notes." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: ReturnsPage,
 });
 

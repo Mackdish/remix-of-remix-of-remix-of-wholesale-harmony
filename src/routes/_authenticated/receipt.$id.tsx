@@ -8,6 +8,14 @@ import { formatMoney, formatDateTime, formatQty } from "@/lib/format";
 import { Printer, ArrowLeft } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/receipt/$id")({
+  head: () => ({ meta: [
+    { title: "Sales Receipt — Wholesale ERP" },
+    { name: "description", content: "View and print a wholesale sales receipt." },
+    { property: "og:title", content: "Sales Receipt — Wholesale ERP" },
+    { property: "og:description", content: "Printable sales receipt from Wholesale ERP." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: ReceiptPage,
 });
 

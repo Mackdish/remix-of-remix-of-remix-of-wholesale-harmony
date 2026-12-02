@@ -10,6 +10,14 @@ import { Download, Eye } from "lucide-react";
 import { DeleteButton } from "@/components/delete-button";
 
 export const Route = createFileRoute("/_authenticated/sales")({
+  head: () => ({ meta: [
+    { title: "Sales History — Wholesale ERP" },
+    { name: "description", content: "Review completed and pending sales, receipts, payment methods, and balances." },
+    { property: "og:title", content: "Sales History — Wholesale ERP" },
+    { property: "og:description", content: "Browse wholesale sales transactions and receipts." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: SalesPage,
 });
 

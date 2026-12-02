@@ -10,6 +10,14 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
+  head: () => ({ meta: [
+    { title: "Sign In — Wholesale ERP" },
+    { name: "description", content: "Sign in to the Wholesale ERP inventory and sales workspace." },
+    { property: "og:title", content: "Sign In — Wholesale ERP" },
+    { property: "og:description", content: "Secure access to the Wholesale ERP business workspace." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: AuthPage,
 });
 

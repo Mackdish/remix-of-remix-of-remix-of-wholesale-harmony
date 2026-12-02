@@ -174,7 +174,7 @@ export const analyzeDailyReport = createServerFn({ method: "POST" })
           sales: data.sales_data ?? {},
           inventory: data.inventory_data ?? {},
           notes: data.notes ?? null,
-        } as unknown as Json,
+        } as unknown as NonNullable<Json>,
         analysis,
         notes: data.notes ?? null,
         created_by: context.userId,

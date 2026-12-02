@@ -19,6 +19,14 @@ import { formatMoney, formatDate } from "@/lib/format";
 import { DeleteButton } from "@/components/delete-button";
 
 export const Route = createFileRoute("/_authenticated/purchases")({
+  head: () => ({ meta: [
+    { title: "Purchases — Wholesale ERP" },
+    { name: "description", content: "Record supplier purchases, invoice details, item costs, and payments." },
+    { property: "og:title", content: "Purchases — Wholesale ERP" },
+    { property: "og:description", content: "Track purchasing activity and incoming wholesale stock." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: PurchasesPage,
 });
 

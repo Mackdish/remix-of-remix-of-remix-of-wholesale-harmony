@@ -18,6 +18,14 @@ import { formatMoney } from "@/lib/format";
 import { DeleteButton } from "@/components/delete-button";
 
 export const Route = createFileRoute("/_authenticated/customers")({
+  head: () => ({ meta: [
+    { title: "Customers — Wholesale ERP" },
+    { name: "description", content: "Manage customer details, credit limits, discounts, and account balances." },
+    { property: "og:title", content: "Customers — Wholesale ERP" },
+    { property: "og:description", content: "Maintain wholesale and retail customer accounts." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: CustomersPage,
 });
 

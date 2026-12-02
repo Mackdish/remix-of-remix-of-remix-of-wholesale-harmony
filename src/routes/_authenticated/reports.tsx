@@ -15,6 +15,14 @@ import { buildReportPdf, savePdf } from "@/lib/pdf";
 import { Download, FileText } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/reports")({
+  head: () => ({ meta: [
+    { title: "Financial Reports — Wholesale ERP" },
+    { name: "description", content: "Review daily and monthly sales, profit and loss, VAT, and inventory reports." },
+    { property: "og:title", content: "Financial Reports — Wholesale ERP" },
+    { property: "og:description", content: "Generate and download wholesale business and tax reports." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: ReportsPage,
 });
 

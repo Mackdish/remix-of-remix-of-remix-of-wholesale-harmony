@@ -16,6 +16,14 @@ import { errorMessage } from "@/lib/errors";
 import { DeleteButton } from "@/components/delete-button";
 
 export const Route = createFileRoute("/_authenticated/categories")({
+  head: () => ({ meta: [
+    { title: "Product Categories — Wholesale ERP" },
+    { name: "description", content: "Organize the wholesale catalog with product categories." },
+    { property: "og:title", content: "Product Categories — Wholesale ERP" },
+    { property: "og:description", content: "Manage categories used to organize products." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: CategoriesPage,
 });
 
