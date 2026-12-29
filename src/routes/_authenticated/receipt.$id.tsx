@@ -5,7 +5,9 @@ import { getSaleWithItems } from "@/lib/api.functions";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { formatMoney, formatDateTime, formatQty } from "@/lib/format";
+import { receiptUrl } from "@/lib/receipt-link";
 import { Printer, ArrowLeft } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
 
 export const Route = createFileRoute("/_authenticated/receipt/$id")({
   head: () => ({ meta: [
@@ -27,6 +29,18 @@ function ReceiptPage() {
   if (!data?.sale) return <div className="p-6">Loading receipt…</div>;
   const { sale, items, settings } = data;
   const currency = settings?.currency ?? "KES";
+  const qrUrl = receiptUrl(window.location.origin, {
+    receiptNo: sale.receipt_no,
+    date: sale.sale_date,
+    business: settings?.business_name ?? "",
+    taxPin: settings?.tax_number ?? "",
+    currency,
+    itemCount: items.length,
+    subtotal: Number(sale.subtotal),
+    tax: Number(sale.tax),
+    discount: Number(sale.discount),
+    total: Number(sale.total),
+  });
 
   return (
     <div>
@@ -95,6 +109,11 @@ function ReceiptPage() {
 
         <div className="text-center text-sm text-muted-foreground mt-6 pt-4 border-t">
           {settings?.receipt_footer}
+        </div>
+
+        <div className="mt-4 flex flex-col items-center gap-1 break-inside-avoid">
+          <QRCodeSVG value={qrUrl} size={176} level="L" marginSize={4} title={`QR code for receipt ${sale.receipt_no}`} />
+          <div className="text-xs text-muted-foreground">Scan to view receipt details</div>
         </div>
       </Card>
     </div>
